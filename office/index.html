@@ -20,8 +20,10 @@
 <iframe id="app"></iframe>
 <script>
 var EXEC="https://script.google.com/macros/s/AKfycbx8je0vK_Vc-eH51sE2GtvS9GXoYK09ngkDr9nzEst_Aug6Jwz9KYE12x19zN_6zYWf/exec";
-var m=/[#&]k=([A-Za-z0-9]{16,64})/.exec(location.hash),k=m?m[1]:'';
+var RE=/^[A-Za-z0-9]{16,64}$/;
+var m=/[#&]k=([A-Za-z0-9]{16,64})(?:&|$)/.exec(location.hash),k=m?m[1]:'';
 try{if(k)localStorage.setItem('chl_office_k',k);else k=localStorage.getItem('chl_office_k')||'';}catch(e){}
+if(!RE.test(k))k='';
 document.getElementById('app').src=EXEC+'?k='+k;
 </script>
 </body>

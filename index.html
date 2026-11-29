@@ -22,14 +22,16 @@
 <div id="fb"><a id="direct" href="https://script.google.com/macros/s/AKfycbyLSceecZUNsq4K1CJlJk2VcYsADGeziqj1b0sLsbOsONDkuIm2cCX9cnAN6ncBIbQA/exec">Open the app directly</a></div>
 <script>
 var EXEC="https://script.google.com/macros/s/AKfycbyLSceecZUNsq4K1CJlJk2VcYsADGeziqj1b0sLsbOsONDkuIm2cCX9cnAN6ncBIbQA/exec";
+var RE=/^[A-Za-z0-9]{16,64}$/;
 var k=(new URLSearchParams(location.search).get('k')||'');
+if(!RE.test(k))k='';
 try{if(k)localStorage.setItem('chl_k',k);else k=localStorage.getItem('chl_k')||'';}catch(e){}
-if(!/^[A-Za-z0-9]{16,64}$/.test(k))k='';
+if(!RE.test(k))k='';
 var q=k?'?k='+k:'';
 document.getElementById('app').src=EXEC+q;
 document.getElementById('direct').href=EXEC+q;
-setTimeout(function(){document.getElementById('fb').style.display='block'},6000);
-document.getElementById('app').addEventListener('load',function(){document.getElementById('fb').style.display='none'});
+var fbT=setTimeout(function(){document.getElementById('fb').style.display='block'},6000);
+document.getElementById('app').addEventListener('load',function(){clearTimeout(fbT);document.getElementById('fb').style.display='none'});
 </script>
 </body>
 </html>

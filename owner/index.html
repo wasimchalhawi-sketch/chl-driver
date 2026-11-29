@@ -20,8 +20,10 @@
 <iframe id="app" allow="clipboard-write"></iframe>
 <script>
 var EXEC="https://script.google.com/macros/s/AKfycbzxAqagfdZFcqSqsmNto_zOKEfnVzRgNktibANIbHUg3oeXextwFCmZUZ5ADVB2Wpn-gw/exec";
-var m=/[#&]k=([A-Za-z0-9]{16,64})/.exec(location.hash),k=m?m[1]:'';
+var RE=/^[A-Za-z0-9]{16,64}$/;
+var m=/[#&]k=([A-Za-z0-9]{16,64})(?:&|$)/.exec(location.hash),k=m?m[1]:'';
 try{if(k)localStorage.setItem('chl_owner_k',k);else k=localStorage.getItem('chl_owner_k')||'';}catch(e){}
+if(!RE.test(k))k='';
 document.getElementById('app').src=EXEC+'?k='+k;
 </script>
 </body>

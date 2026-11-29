@@ -24,8 +24,8 @@
 var URL_="https://script.google.com/macros/s/AKfycbyLSceecZUNsq4K1CJlJk2VcYsADGeziqj1b0sLsbOsONDkuIm2cCX9cnAN6ncBIbQA/exec?dash";
 document.getElementById('app').src=URL_;
 document.getElementById('direct').href=URL_;
-setTimeout(function(){document.getElementById('fb').style.display='block'},6000);
-document.getElementById('app').addEventListener('load',function(){document.getElementById('fb').style.display='none'});
+var fbT=setTimeout(function(){document.getElementById('fb').style.display='block'},6000);
+document.getElementById('app').addEventListener('load',function(){clearTimeout(fbT);document.getElementById('fb').style.display='none'});
 </script>
 </body>
 </html>
